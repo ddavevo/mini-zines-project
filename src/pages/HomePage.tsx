@@ -7,17 +7,13 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip"
 
-import { UndoDot, GalleryVerticalEnd } from 'lucide-react'
+import { UndoDot, GalleryVerticalEnd, ChevronUp, ChevronDown } from 'lucide-react'
 
 export function HomePage() {
   return (
     <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-        </div>
 
-      <ButtonGroup>
+      <ButtonGroup className="absolute right-6 top-6">
         <Tooltip>
           <TooltipTrigger render={
               <Button className="rounded-sm" variant="outline" size="lg">
@@ -40,31 +36,62 @@ export function HomePage() {
         </Tooltip>
       </ButtonGroup>
 
-        <div className="flex flex-col gap-1">
-          <div className="text-muted-foreground">
-            <Badge variant="secondary" className="font-mono text-muted-foreground" style={{ margin: "0 0.5rem 0 0" }} >
-              Click
-            </Badge>
-            <span>or</span>
-            <Badge variant="secondary" className="font-mono text-muted-foreground" style={{ margin: "0 0.5rem" }} >
-              Enter
-            </Badge>
-            <span>
-              to open the zine
-            </span>
-          </div>
+      <section className="flex flex-col gap-4 mt-auto mb-auto">
+        <Button className="rounded-sm" variant="outline" size="lg">
+          <ChevronUp />
+        </Button>
 
-          <div className="text-muted-foreground">
-            <Badge variant="secondary" className="font-mono text-muted-foreground" style={{ margin: "0 0.5rem 0 0" }} >
-              Esc
-            </Badge>
-            <span>
-              to make edits
-            </span>
-          </div>
+        <div className="flex flex-col justify-center items-center gap-4 overflow-hidden">
+            <div className="bg-red-400" style={{ width:"2rem", height:"4rem" }}></div>
+            <div className="bg-blue-400" style={{ width:"2rem", height:"4rem" }}></div>
+            <div className="bg-cyan-400" style={{ width:"2rem", height:"4rem" }}></div>
+            <div className="bg-green-400" style={{ width:"2rem", height:"4rem" }}></div>
         </div>
+
+        <Button className="rounded-sm" variant="outline" size="lg">
+          <ChevronDown />
+        </Button>
+      </section>
+
+      <div className="flex gap-32 m-auto">
+
+        <img className="w-lg h-auto"
+          src="../../public/ucla-zine.jpg" 
+          alt="Image of a zine unfolded." />
+        
+        <section className="flex flex-col gap-4 m-auto max-w-xs">
+          <h1 className="font-semibold text-balance">
+            The time I visited my friend at UCLA at night
+          </h1>
+
+          <div className="flex flex-col gap-2 text-muted-foreground">
+            <div>
+              <Button variant="secondary" className="text-xs font-mono text-muted-foreground" style={{ margin: "0 0.5rem 0 0" }} >
+                Click/Enter
+              </Button>
+              <span>
+                to open the zine
+              </span>
+            </div>
+
+            <div>
+              <Button variant="secondary" className="text-xs font-mono text-muted-foreground" style={{ margin: "0 0.5rem 0 0" }} >
+                Esc
+              </Button>
+              <span>
+                to make edits
+              </span>
+            </div>
+          </div>
+        </section>
 
       </div>
     </div>
   )
 }
+
+/*
+<img className="w-xl h-auto"
+          src="../../public/ucla-zine.jpg" 
+          alt="Image of a zine unfolded." />
+*/
