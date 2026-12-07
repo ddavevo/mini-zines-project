@@ -1,5 +1,13 @@
 import { Button } from "@/components/ui/button"
+import { ButtonGroup } from "@/components/ui/button-group"
 import { Badge } from "@/components/ui/badge"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
+
+import { UndoDot, GalleryVerticalEnd } from 'lucide-react'
 
 export function HomePage() {
   return (
@@ -7,10 +15,30 @@ export function HomePage() {
       <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
         <div>
           <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
         </div>
+
+      <ButtonGroup>
+        <Tooltip>
+          <TooltipTrigger render={
+              <Button className="rounded-sm" variant="outline" size="lg">
+                <UndoDot className="-rotate-90" />
+              </Button>
+            } />
+          <TooltipContent>
+             Rotating display
+          </TooltipContent>
+        </Tooltip>
+        <Tooltip>
+          <TooltipTrigger render={
+              <Button className="rounded-sm" variant="outline" size="lg">
+                <GalleryVerticalEnd />
+              </Button>
+            } />
+          <TooltipContent>
+             Vertical display
+          </TooltipContent>
+        </Tooltip>
+      </ButtonGroup>
 
         <div className="flex flex-col gap-1">
           <div className="text-muted-foreground">
