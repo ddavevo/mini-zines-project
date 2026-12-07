@@ -1,3 +1,4 @@
+import { BrowserRouter } from "react-router"
 import { StrictMode } from "react"
 import { createRoot } from "react-dom/client"
 
@@ -7,8 +8,10 @@ import { ThemeProvider } from "@/components/theme-provider.tsx"
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <ThemeProvider>
-      <App />
-    </ThemeProvider>
+    <BrowserRouter>
+      <ThemeProvider>
+        <App />
+      </ThemeProvider>
+    </BrowserRouter>
   </StrictMode>
 )
