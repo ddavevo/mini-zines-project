@@ -53,18 +53,18 @@ export function HomePage() {
         </Button>
       </section>
 
-      <div className="flex gap-32 m-auto">
+      <div className="flex gap-[clamp(2rem,10%,8rem)] max-md:flex-col m-auto">
 
-        <img className="w-lg h-auto"
+        <img className="w-lg max-w-full h-auto aspect-[644/498]"
           src="../../public/ucla-zine.jpg" 
           alt="Image of a zine unfolded." />
         
         <section className="flex flex-col gap-4 m-auto max-w-xs">
-          <h1 className="font-semibold text-balance">
+          <h1 className="font-semibold text-balance max-md:text-center">
             The time I visited my friend at UCLA at night
           </h1>
 
-          <div className="flex flex-col gap-2 text-muted-foreground">
+          <div className="flex flex-col gap-2 w-fit max-md:mx-auto text-muted-foreground">
             <div>
               <Button variant="secondary" className="text-xs font-mono text-muted-foreground" style={{ margin: "0 0.5rem 0 0" }} >
                 Click/Enter
