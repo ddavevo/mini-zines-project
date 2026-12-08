@@ -5,6 +5,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
+import { handleScroll } from "@/utils/handleScroll"
 
 import { ChevronUp, ChevronDown } from 'lucide-react'
 
@@ -46,46 +47,10 @@ export function ZineScrollBar() {
 
   const containerRef = useRef<HTMLDivElement>(null);
 
-  const handleScroll = (direction: 'prev' | 'next') => {
-    const container = containerRef.current;
-    if (!container) return;
-
-    const items = Array.from(container.querySelectorAll('img'));
-    if (items.length === 0) return;
-
-    const containerRect = container.getBoundingClientRect();
-    const containerCenter = containerRect.top + container.clientHeight / 2;
-    const currentIndex = items.reduce((closestIndex, item, index) => {
-      const closestItem = items[closestIndex];
-      const itemDistance = Math.abs(
-        item.getBoundingClientRect().top + item.getBoundingClientRect().height / 2 - containerCenter,
-      );
-      const closestDistance = Math.abs(
-        closestItem.getBoundingClientRect().top +
-          closestItem.getBoundingClientRect().height / 2 -
-          containerCenter,
-      );
-
-      return itemDistance < closestDistance ? index : closestIndex;
-    }, 0);
-
-    const targetIndex = currentIndex + (direction === 'next' ? 1 : -1);
-    const target = items[targetIndex];
-    if (!target) return;
-
-    const targetRect = target.getBoundingClientRect();
-    const targetCenter = targetRect.top - containerRect.top + container.scrollTop + targetRect.height / 2;
-    
-    container.scrollTo({
-      top: targetCenter - container.clientHeight / 2,
-      behavior: 'smooth',
-    });
-  }
-
   return (
     <section className="group flex flex-col gap-4 
       transition-all duration-300 ease-in-out">
-      <Button className="rounded-sm" variant="outline" size="lg" onClick={() => handleScroll('prev')}>
+      <Button className="rounded-sm" variant="outline" size="lg" onClick={() => handleScroll(containerRef.current, 'prev')}>
         <ChevronUp />
       </Button>
 
@@ -105,7 +70,7 @@ export function ZineScrollBar() {
         </div>
       </div>
 
-      <Button className="rounded-sm" variant="outline" size="lg" onClick={() => handleScroll('next')}>
+      <Button className="rounded-sm" variant="outline" size="lg" onClick={() => handleScroll(containerRef.current, 'next')}>
         <ChevronDown />
       </Button>
     </section>
