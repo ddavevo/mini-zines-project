@@ -1,22 +1,44 @@
 import { useRef } from 'react';
 import { Button } from "@/components/ui/button"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
+
 import { ChevronUp, ChevronDown } from 'lucide-react'
 
 export function ZineScrollBar() {
 
   function populateScrollBar() {
-    const scrollBarContents = [1, 2, 3, 4, 5, 6, 7, 8];
+    const scrollBarContents = [
+      { id: 1, tooltipContent: "Test1" }, 
+      { id: 2, tooltipContent: "Test2" },
+      { id: 3, tooltipContent: "Test3" }, 
+      { id: 4, tooltipContent: "Test4" },
+      { id: 5, tooltipContent: "Test5" }, 
+      { id: 6, tooltipContent: "Test6" },
+      { id: 7, tooltipContent: "Test7" }, 
+      { id: 8, tooltipContent: "Test8" },
+    ];
 
-    return scrollBarContents.map((num) => {
+    return scrollBarContents.map((item) => {
       return (
-        <img className="
-          w-[calc(100%-1rem)] max-w-[48px] group-hover:w-[calc(100%)] 
-          h-auto shrink-0 snap-center
-          transition-all duration-200 ease-in-out
-          " 
-          src={`/individual/${num}-page.jpg`}
-          data-testid={`id-${num}`}
-          />
+        <Tooltip>
+          <TooltipTrigger render={
+              <img className="
+                w-[calc(100%-1rem)] max-w-[48px] group-hover:w-[calc(100%)] 
+                h-auto shrink-0 snap-center
+                transition-all duration-200 ease-in-out
+                " 
+                src={`/individual/${item.id}-page.jpg`}
+                data-testid={`id-${item.id}`}
+                />
+            } />
+          <TooltipContent>
+             {item.tooltipContent}
+          </TooltipContent>
+        </Tooltip>
       );
     })
 
