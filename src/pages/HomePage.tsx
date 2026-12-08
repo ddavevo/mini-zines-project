@@ -1,13 +1,15 @@
 import { Button } from "@/components/ui/button"
 import { ButtonGroup } from "@/components/ui/button-group"
-import { Badge } from "@/components/ui/badge"
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
 
-import { UndoDot, GalleryVerticalEnd, ChevronUp, ChevronDown } from 'lucide-react'
+import { ZineScrollBar } from "@/components/ZineScrollBar"
+import { ZineDescription } from "@/components/Zine"
+
+import { UndoDot, GalleryVerticalEnd } from 'lucide-react'
 
 export function HomePage() {
   return (
@@ -38,21 +40,9 @@ export function HomePage() {
 
       <div className="flex">
 
-        <section className="flex flex-col gap-4 my-auto max-md:collapse max-md:w-0 min-md:pr-6 max-md:pr-0">
-            <Button className="rounded-sm" variant="outline" size="lg">
-              <ChevronUp />
-            </Button>
-
-            <div className="flex flex-col items-center w-full h-[10rem] gap-4 overflow-hidden">
-                <div className="bg-red-400 w-[30px] h-[60px] shrink-0"></div>
-                <div className="bg-blue-400 w-[30px] h-[20px] shrink-0"></div>
-                <div className="bg-red-400 w-[30px] h-[80px] shrink-0"></div>
-            </div>
-
-            <Button className="rounded-sm" variant="outline" size="lg">
-              <ChevronDown />
-            </Button>
-          </section>
+        <section className="my-auto max-md:collapse max-md:w-0 min-md:pr-6 max-md:pr-0">
+            <ZineScrollBar />
+        </section>
 
         <div className="flex max-md:flex-col gap-[clamp(2rem,5%,8rem)] items-center">
 
@@ -60,31 +50,7 @@ export function HomePage() {
             src="../../public/ucla-zine.jpg" 
             alt="Image of a zine unfolded." />
           
-          <section className="flex flex-col gap-4 w-xs">
-            <h1 className="font-semibold text-balance max-md:text-center">
-              The time I visited my friend at UCLA at night
-            </h1>
-
-            <div className="flex flex-col gap-2 w-fit max-md:mx-auto text-muted-foreground">
-              <div>
-                <Button variant="secondary" className="text-xs font-mono text-muted-foreground" style={{ margin: "0 0.5rem 0 0" }} >
-                  Click/Enter
-                </Button>
-                <span>
-                  to open the zine
-                </span>
-              </div>
-
-              <div>
-                <Button variant="secondary" className="text-xs font-mono text-muted-foreground" style={{ margin: "0 0.5rem 0 0" }} >
-                  Esc
-                </Button>
-                <span>
-                  to make edits
-                </span>
-              </div>
-            </div>
-          </section>
+          <ZineDescription zineTitle="The time I visited my friend at UCLA at night"/>
         </div>
 
       </div>
