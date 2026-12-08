@@ -50,7 +50,9 @@ export function HomePage() {
             src="../../public/ucla-zine.jpg" 
             alt="Image of a zine unfolded." />
           
-          <ZineDescription zineTitle="The time I visited my friend at UCLA at night"/>
+          <ZineDescription 
+          title="The time I visited my friend at UCLA at night"
+          date="Nov 21, 2026"/>
         </div>
 
       </div>

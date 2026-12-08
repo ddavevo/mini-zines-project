@@ -1,14 +1,15 @@
 import { Button } from "@/components/ui/button"
 
 interface ZineProps {
-  zineTitle: string;
+  title: string;
+  date?: string;
 }
 
-export function ZineDescription({ zineTitle }: ZineProps) {
+export function ZineDescription({ title }: ZineProps) {
   return (
-    <section className="flex flex-col gap-4 w-xs">
+    <section className="flex flex-col gap-6 w-xs">
       <h1 className="font-semibold text-balance max-md:text-center">
-        { zineTitle || "Title failed to load." }
+        {title || "Title failed to load."}
       </h1>
 
       <div className="flex flex-col gap-2 w-fit max-md:mx-auto text-muted-foreground">
