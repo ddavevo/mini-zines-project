@@ -6,37 +6,15 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip"
 
+import { ZineDisplayToggle } from "@/components/ZineDisplayToggle"
 import { ZineScrollBar } from "@/components/ZineScrollBar"
 import { ZineDescription } from "@/components/Zine"
-
-import { UndoDot, GalleryVerticalEnd } from 'lucide-react'
 
 export function HomePage() {
   return (
     <div className="flex min-h-svh max-md:justify-center p-6">
 
-      <ButtonGroup className="absolute right-6 top-6">
-        <Tooltip>
-          <TooltipTrigger render={
-              <Button className="rounded-sm" variant="outline" size="lg">
-                <UndoDot className="-rotate-90" />
-              </Button>
-            } />
-          <TooltipContent>
-             Rotating display
-          </TooltipContent>
-        </Tooltip>
-        <Tooltip>
-          <TooltipTrigger render={
-              <Button className="rounded-sm" variant="outline" size="lg">
-                <GalleryVerticalEnd />
-              </Button>
-            } />
-          <TooltipContent>
-             Vertical display
-          </TooltipContent>
-        </Tooltip>
-      </ButtonGroup>
+      <ZineDisplayToggle />
 
       <div className="flex">
 
@@ -47,7 +25,7 @@ export function HomePage() {
         <div className="flex max-md:flex-col gap-[clamp(2rem,5%,8rem)] items-center">
 
           <img className="max-w-lg w-full aspect-[644/498] shrink"
-            src="../../public/ucla-zine.jpg" 
+            src="/ucla-zine.jpg" 
             alt="Image of a zine unfolded." />
           
           <ZineDescription 
