@@ -1,31 +1,44 @@
-import { ZineDisplayToggle } from "@/components/ZineDisplayToggle"
 import { ZineScrollBar } from "@/components/ZineScrollBar"
-import { ZineDescription } from "@/components/Zine"
+import { ZineReader } from "@/components/zine/ZineReader"
+import { usePaperControls } from "@/utils/settings"
+import { ThreeZine } from "@/components/zine/ThreeZine"
+import { useCreateStore } from "leva"
 
 export function HomePage() {
+  const store = useCreateStore()
+  const controls = usePaperControls(store)
+  
   return (
-    <div className="flex min-h-svh max-md:justify-center p-6">
-
-      <ZineDisplayToggle />
-
-      <div className="flex">
-        <section className="my-auto max-md:collapse max-md:w-0 min-md:pr-6 max-md:pr-0">
-            <ZineScrollBar />
-        </section>
-
-        <div className="flex max-md:flex-col gap-[clamp(2rem,5%,4rem)] items-center">
-
-          <img className="max-w-lg w-fit aspect-[644/498] shrink"
-            src="/ucla-zine.jpg" 
-            alt="Image of a zine unfolded." />
-          
-          <ZineDescription 
-          title="The time I visited my friend at UCLA at night"
-          date="Nov 21, 2026"/>
+    <main className="flex min-h-dvh flex-col items-start justify-center gap-5 px-4 py-6">
+      <div className="relative flex w-full max-w-[1280px] flex-col items-center gap-6 lg:px-16">
+        <div className="w-full max-w-sm lg:absolute lg:inset-y-0 lg:left-0 lg:flex lg:w-12 lg:items-center">
+          <ZineScrollBar responsive />
         </div>
-
+        <ZineReader
+          foldSpeed={controls.foldSpeed}
+          sensitivity={controls.sensitivity}
+          turnDuration={controls.turnDuration}
+        >
+          {(position) => (
+            <div className="absolute inset-0">
+              <ThreeZine position={position} controls={controls} />
+            </div>
+          )}
+        </ZineReader>
       </div>
-
-    </div>
+    </main>
   )
 }
+
+/*
+
+ZINE SETTINGS TOGGLE, add LevaPanel to import with from "leva"
+
+<aside className="w-full max-w-sm shrink-0 lg:w-80">
+  <LevaPanel
+    store={store}
+    fill
+    titleBar={{ title: "Zine settings", drag: false, filter: false }}
+  />
+</aside>
+*/
