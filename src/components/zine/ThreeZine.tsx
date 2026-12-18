@@ -8,8 +8,8 @@ import {
   SRGBColorSpace,
   TextureLoader,
 } from "three"
-import { foldPose, panels } from "./fold"
-import type { usePaperControls } from "./settings"
+import { foldPose, panels } from "@/utils/fold"
+import type { usePaperControls } from "@/utils/settings"
 
 type Settings = ReturnType<typeof usePaperControls>
 type Props = { position: number; controls: Settings }

@@ -1,4 +1,4 @@
-import { foldPose, panels } from "./fold"
+import { foldPose, panels } from "@/utils/fold"
 export function CssZine({ position }: { position: number }) {
   const { crease, pinch, stack, zoom, center, tilt, panelPose } =
     foldPose(position)

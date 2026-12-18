@@ -5,7 +5,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
-import { handleScroll } from "@/utils/handleScroll"
+import { handleScroll } from "@/utils/handleScroll.ts"
 
 import { ChevronUp, ChevronDown } from 'lucide-react'
 

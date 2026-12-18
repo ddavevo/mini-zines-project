@@ -1,5 +1,5 @@
 import { ZineReader } from "@/components/zine/ZineReader"
-import { usePaperControls } from "@/components/zine/settings"
+import { usePaperControls } from "@/utils/settings"
 import { ThreeZine } from "@/components/zine/ThreeZine"
 import { useCreateStore } from "leva"
 export function TestPage() {

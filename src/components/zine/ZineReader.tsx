@@ -1,4 +1,4 @@
-import { clamp } from "@/components/zine/fold"
+import { clamp } from "@/utils/fold"
 import { useEffect, useRef, useState } from "react"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 
