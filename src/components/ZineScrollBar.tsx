@@ -1,4 +1,4 @@
-import { useRef } from "react"
+import { useLayoutEffect, useRef } from "react"
 import { Button } from "@/components/ui/button"
 import {
   Tooltip,
@@ -50,6 +50,69 @@ export function ZineScrollBar({
   }
 
   const containerRef = useRef<HTMLDivElement>(null)
+  const previousRef = useRef<HTMLButtonElement>(null)
+  const nextRef = useRef<HTMLButtonElement>(null)
+
+  useLayoutEffect(() => {
+    const strip = containerRef.current
+    const previous = previousRef.current
+    const next = nextRef.current
+    if (!strip || !previous || !next) return
+
+    const images = strip.querySelectorAll("img")
+    let pinned: EventTarget | null = null
+
+    const updateButtons = () => {
+      const horizontal = getComputedStyle(strip).flexDirection === "row"
+      const axis = horizontal ? "x" : "y"
+      const size = horizontal ? "width" : "height"
+      const translate = horizontal ? "translateX" : "translateY"
+      const bounds = strip.getBoundingClientRect()
+      const middle = bounds[axis] + bounds[size] / 2
+      const first = images[0].getBoundingClientRect()
+      const last = images[images.length - 1].getBoundingClientRect()
+      const step = images[1].getBoundingClientRect()[axis] - first[axis]
+      if (step <= 0) return
+
+      // Close the empty space at a cover, tapering to zero at the next page.
+      const inset = (cover: DOMRect) => {
+        const distance = Math.abs(cover[axis] + cover[size] / 2 - middle)
+        const progress = Math.max(0, 1 - distance / step)
+        return Math.max(0, (bounds[size] - cover[size]) / 2) * progress
+      }
+      if (pinned !== previous) {
+        previous.style.transform = `${translate}(${inset(first)}px)`
+      }
+      if (pinned !== next) {
+        next.style.transform = `${translate}(${-inset(last)}px)`
+      }
+    }
+
+    // Keep the target under the cursor through repeated clicks.
+    const pin = (event: PointerEvent) => {
+      if (event.pointerType === "mouse") pinned = event.currentTarget
+    }
+    const release = () => {
+      pinned = null
+      updateButtons()
+    }
+
+    const controller = new AbortController()
+    const options = { signal: controller.signal }
+    for (const button of [previous, next]) {
+      button.addEventListener("pointerdown", pin, options)
+      button.addEventListener("pointerleave", release, options)
+      button.addEventListener("pointercancel", release, options)
+    }
+    strip.addEventListener("scroll", updateButtons, options)
+    const observer = new ResizeObserver(updateButtons)
+    observer.observe(strip)
+    updateButtons()
+    return () => {
+      observer.disconnect()
+      controller.abort()
+    }
+  }, [])
 
   return (
     <section
@@ -57,8 +120,9 @@ export function ZineScrollBar({
       className={`group flex w-full items-center gap-4 ${responsive ? "max-lg:justify-center lg:flex-col" : "flex-col"}`}
     >
       <Button
+        ref={previousRef}
         aria-label="Previous preview"
-        className="shrink-0 rounded-sm"
+        className="z-10 shrink-0 rounded-sm transition-colors"
         variant="outline"
         size="lg"
         onClick={() => handleScroll(containerRef.current, "prev")}
@@ -73,13 +137,16 @@ export function ZineScrollBar({
             : "h-32 w-12 snap-y flex-col overflow-y-auto mask-y-from-50% group-hover:h-48"
         }`}
       >
-        <div className="flex shrink-0 [flex-direction:inherit] items-center gap-4">
+        <div className="flex size-full shrink-0 [flex-direction:inherit] items-center gap-4">
+          <div aria-hidden="true" className="shrink-0 basis-1/2 self-stretch" />
           {populateScrollBar()}
+          <div aria-hidden="true" className="shrink-0 basis-1/2 self-stretch" />
         </div>
       </div>
       <Button
+        ref={nextRef}
         aria-label="Next preview"
-        className="shrink-0 rounded-sm"
+        className="z-10 shrink-0 rounded-sm transition-colors"
         variant="outline"
         size="lg"
         onClick={() => handleScroll(containerRef.current, "next")}
