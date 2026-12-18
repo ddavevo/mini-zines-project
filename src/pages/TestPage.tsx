@@ -1,3 +1,4 @@
+import { ZineScrollBar } from "@/components/ZineScrollBar"
 import { ZineReader } from "@/components/zine/ZineReader"
 import { usePaperControls } from "@/utils/settings"
 import { ThreeZine } from "@/components/zine/ThreeZine"
@@ -8,7 +9,10 @@ export function TestPage() {
   
   return (
     <main className="flex min-h-dvh flex-col items-center justify-center gap-5 px-4 py-6">
-      <div className="flex w-full max-w-[1680px] flex-col items-center justify-center gap-6 lg:flex-row">
+      <div className="relative flex w-full max-w-[1680px] flex-col items-center gap-6 lg:px-16">
+        <div className="w-full max-w-sm lg:absolute lg:inset-y-0 lg:left-0 lg:flex lg:w-12 lg:items-center">
+          <ZineScrollBar responsive />
+        </div>
         <ZineReader
           foldSpeed={controls.foldSpeed}
           sensitivity={controls.sensitivity}
