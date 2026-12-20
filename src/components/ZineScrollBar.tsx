@@ -5,7 +5,9 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
+
 import { handleScroll } from "@/utils/handleScroll.ts"
+import { zinesData } from "@/data/zines-data.ts"
 
 import { ChevronUp, ChevronDown } from "lucide-react"
 
@@ -13,36 +15,31 @@ export function ZineScrollBar({
   responsive = false,
 }: { responsive?: boolean } = {}) {
   function populateScrollBar() {
-    const scrollBarContents = [
-      { id: 1, tooltipContent: "Test1" },
-      { id: 2, tooltipContent: "Test2" },
-      { id: 3, tooltipContent: "Test3" },
-      { id: 4, tooltipContent: "Test4" },
-      { id: 5, tooltipContent: "Test5" },
-      { id: 6, tooltipContent: "Test6" },
-      { id: 7, tooltipContent: "Test7" },
-      { id: 8, tooltipContent: "Test8" },
-    ]
+    
 
-    return scrollBarContents.map((item) => {
+    return zinesData.map((item) => {
       return (
         // Offset the space left by scaling the 363:561 preview from 3rem to 2rem.
         <div
-          key={item.id}
-          className="-mx-2 -my-[calc(0.5rem*561/363)] w-12 shrink-0 snap-center transition-[margin] duration-200 ease-in-out group-hover:m-0"
-        >
+          key={item.scrollBarContents.id}
+          className="-mx-2 -my-[calc(0.5rem * 561/363)] 
+          w-12 shrink-0 snap-center transition-[margin] 
+          duration-200 ease-in-out group-hover:m-0">
+            
           <Tooltip>
             <TooltipTrigger
               render={
                 <img
-                  alt={`Page ${item.id}`}
-                  className="aspect-[363/561] w-full scale-[0.666667] transition-transform duration-200 ease-in-out group-hover:scale-100"
-                  src={`/individual/${item.id}-page.jpg`}
-                  data-testid={`id-${item.id}`}
+                  className="aspect-[363/561] w-full scale-[0.666667] 
+                  transition-transform duration-200 ease-in-out group-hover:scale-100"
+
+                  src={`/individual/${item.scrollBarContents.id}-page.jpg`}
+                  alt={`Page ${item.scrollBarContents.id}`}
+                  data-testid={`id-${item.scrollBarContents.id}`}
                 />
               }
             />
-            <TooltipContent>{item.tooltipContent}</TooltipContent>
+            <TooltipContent>{item.scrollBarContents.tooltipContent}</TooltipContent>
           </Tooltip>
         </div>
       )
