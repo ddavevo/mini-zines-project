@@ -15,13 +15,14 @@ export function ZineScrollBar({
   responsive = false,
   onSelect,
 }: { responsive?: boolean; onSelect?: (index: number) => void } = {}) {
+  
   function populateScrollBar() {
     return zinesData.map((zine, index) => {
       return (
         // Offset the space left by scaling the 363:561 preview from 3rem to 2rem.
         <div
           key={zine.id}
-          className="-my-[calc(0.5rem * 561/363)] -mx-2 w-12 shrink-0 snap-center transition-[margin] duration-200 ease-in-out group-hover:m-0"
+          className="-my-[calc(0.5rem*561/363)] -mx-2 w-12 shrink-0 snap-center transition-[margin] duration-200 ease-in-out group-hover:m-0"
         >
           <Tooltip>
             <TooltipTrigger
@@ -131,6 +132,7 @@ export function ZineScrollBar({
       >
         <ChevronUp className={responsive ? "max-lg:-rotate-90" : undefined} />
       </Button>
+
       <div
         ref={containerRef}
         className={`flex snap-mandatory scrollbar-none transition-[width,height] duration-300 ${
@@ -145,6 +147,7 @@ export function ZineScrollBar({
           <div aria-hidden="true" className="shrink-0 basis-1/2 self-stretch" />
         </div>
       </div>
+      
       <Button
         ref={nextRef}
         aria-label="Next preview"
