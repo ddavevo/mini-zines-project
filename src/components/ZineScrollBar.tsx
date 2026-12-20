@@ -1,4 +1,6 @@
+import { zinesData } from "@/data/zines-data.ts"
 import { useLayoutEffect, useRef } from "react"
+
 import { Button } from "@/components/ui/button"
 import {
   Tooltip,
@@ -7,8 +9,6 @@ import {
 } from "@/components/ui/tooltip"
 
 import { handleScroll } from "@/utils/handleScroll.ts"
-import { zinesData } from "@/data/zines-data.ts"
-
 import { ChevronUp, ChevronDown } from "lucide-react"
 
 export function ZineScrollBar({
@@ -17,11 +17,11 @@ export function ZineScrollBar({
   function populateScrollBar() {
     
 
-    return zinesData.map((item) => {
+    return zinesData.map((zine) => {
       return (
         // Offset the space left by scaling the 363:561 preview from 3rem to 2rem.
         <div
-          key={item.scrollBarContents.id}
+          key={zine.id}
           className="-mx-2 -my-[calc(0.5rem * 561/363)] 
           w-12 shrink-0 snap-center transition-[margin] 
           duration-200 ease-in-out group-hover:m-0">
@@ -33,13 +33,13 @@ export function ZineScrollBar({
                   className="aspect-[363/561] w-full scale-[0.666667] 
                   transition-transform duration-200 ease-in-out group-hover:scale-100"
 
-                  src={`/individual/${item.scrollBarContents.id}-page.jpg`}
-                  alt={`Page ${item.scrollBarContents.id}`}
-                  data-testid={`id-${item.scrollBarContents.id}`}
+                  src={`/individual/${zine.id}-page.jpg`}
+                  alt={`Page ${zine.alt}`}
+                  data-zine={zine.image}
                 />
               }
             />
-            <TooltipContent>{item.scrollBarContents.tooltipContent}</TooltipContent>
+            <TooltipContent>{zine.name}</TooltipContent>
           </Tooltip>
         </div>
       )

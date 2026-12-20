@@ -1,38 +1,28 @@
 export const zinesData = [
   {
     name: "UCLA Night Tour",
-    image: "/public/ucla-zine.jpg",
+    id: "1",
     type: "mini",
     dimensions: "",
-
-    scrollBarContents: 
-    {
-      id: "1",
-      tooltipContent: "UCLA Night Tour - Nov 21",
-    }
+    image: "/public/ucla-zine.jpg",
+    alt: `This is an interactive picture of the ${name} zine.`,
   },
+
   {
     name: "Cypress Library Walk",
-    image: "/public/cypress-zine.jpg",
+    id: "2",
     type: "mini",
     dimensions: "",
-
-    scrollBarContents: 
-    {
-      id: "2",
-      tooltipContent: "Cypress Library Walk",
-    }
+    image: "/public/cypress-zine.jpg",
+    alt: `This is an interactive picture of the ${name} zine.`,
   },
+
   {
     name: "Placeholder 1",
-    image: "/public/placeholder.jpg",
+    id: "3",
     type: "mini",
     dimensions: "",
-
-    scrollBarContents: 
-    {
-      id: "3",
-      tooltipContent: "Placeholder 1",
-    }
+    image: "/public/placeholder.jpg",
+    alt: `This is an interactive picture of the ${name} zine.`,
   },
 ];
