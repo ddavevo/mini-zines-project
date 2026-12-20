@@ -4,7 +4,7 @@ export const zinesData = [
     id: "1",
     type: "mini",
     dimensions: "",
-    image: "/public/ucla-zine.jpg",
+    image: "/ucla-zine.jpg",
     alt: `This is an interactive picture of the ${name} zine.`,
   },
 
@@ -13,7 +13,7 @@ export const zinesData = [
     id: "2",
     type: "mini",
     dimensions: "",
-    image: "/public/cypress-zine.jpg",
+    image: "/cypress-zine.jpg",
     alt: `This is an interactive picture of the ${name} zine.`,
   },
 
@@ -22,7 +22,7 @@ export const zinesData = [
     id: "3",
     type: "mini",
     dimensions: "",
-    image: "/public/placeholder.jpg",
+    image: "/placeholder-zine.jpg",
     alt: `This is an interactive picture of the ${name} zine.`,
   },
 ];

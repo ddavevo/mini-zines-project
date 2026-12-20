@@ -1,3 +1,5 @@
+import { useState } from "react"
+import { zinesData } from "@/data/zines-data"
 import { ZineScrollBar } from "@/components/ZineScrollBar"
 import { ZineReader } from "@/components/zine/ZineReader"
 import { usePaperControls } from "@/utils/settings"
@@ -5,6 +7,7 @@ import { ThreeZine } from "@/components/zine/ThreeZine"
 import { useCreateStore } from "leva"
 
 export function HomePage() {
+  const [selected, setSelected] = useState(0)
   const store = useCreateStore()
   const controls = usePaperControls(store)
   
@@ -12,7 +15,7 @@ export function HomePage() {
     <main className="flex min-h-dvh flex-col items-center justify-center gap-5 px-4 py-6">
       <div className="relative flex w-full max-w-[1280px] flex-col items-center gap-6 lg:px-16">
         <div className="w-full max-w-sm lg:absolute lg:inset-y-0 lg:left-0 lg:flex lg:w-12 lg:items-center">
-          <ZineScrollBar responsive />
+          <ZineScrollBar responsive onSelect={setSelected} />
         </div>
         <ZineReader
           foldSpeed={controls.foldSpeed}
@@ -21,7 +24,11 @@ export function HomePage() {
         >
           {(position) => (
             <div className="absolute inset-0">
-              <ThreeZine position={position} controls={controls} />
+              <ThreeZine
+                image={zinesData[selected].image}
+                position={position}
+                controls={controls}
+              />
             </div>
           )}
         </ZineReader>

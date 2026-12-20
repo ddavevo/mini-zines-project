@@ -1,9 +1,4 @@
-export function handleScroll(
-  container: HTMLDivElement | null,
-  direction: "prev" | "next"
-) {
-  if (!container) return
-
+export function getPreviewLayout(container: HTMLDivElement) {
   const items = Array.from(container.querySelectorAll("img"))
   if (!items.length) return
 
@@ -19,7 +14,23 @@ export function handleScroll(
       Math.abs(offset) < Math.abs(offsets[closest]) ? index : closest,
     0
   )
-  const delta = offsets[current + (direction === "next" ? 1 : -1)]
+  return { horizontal, offsets, current }
+}
+
+export function handleScroll(
+  container: HTMLDivElement | null,
+  direction: "prev" | "next" | number
+) {
+  if (!container) return
+
+  const layout = getPreviewLayout(container)
+  if (!layout) return
+  const { horizontal, offsets, current } = layout
+  const target =
+    typeof direction === "number"
+      ? direction
+      : current + (direction === "next" ? 1 : -1)
+  const delta = offsets[target]
   if (delta === undefined) return
 
   container.scrollBy({

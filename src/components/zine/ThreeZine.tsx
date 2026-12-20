@@ -12,21 +12,22 @@ import { foldPose, panels } from "@/utils/fold"
 import type { usePaperControls } from "@/utils/settings"
 
 type Settings = ReturnType<typeof usePaperControls>
-type Props = { position: number; controls: Settings }
+type Props = { position: number; controls: Settings; image: string }
 const height = 17 / 11
 const segments = 48
 const radians = MathUtils.degToRad
 
 function Page({
+  texture,
   page,
   pose,
   controls,
 }: {
+  texture: import("three").Texture
   page: number
   pose: ReturnType<typeof foldPose>
   controls: Settings
 }) {
-  const texture = useLoader(TextureLoader, "/ucla-zine.jpg")
   const geometry = useRef<PlaneGeometry>(null)
   const { top, col, progress, angle, bend, offset, layer } =
     pose.panelPose(page)
@@ -98,7 +99,8 @@ function Page({
   )
 }
 
-function Scene({ position, controls: c }: Props) {
+function Scene({ image, position, controls: c }: Props) {
+  const texture = useLoader(TextureLoader, image)
   const width = useThree((s) => s.viewport.width)
   const pose = foldPose(position)
   return (
@@ -122,7 +124,13 @@ function Scene({ position, controls: c }: Props) {
         <group scale={1 + pose.zoom} rotation-x={radians(-pose.tilt)}>
           <group position={[pose.center / 100, (height * pose.crease) / 2, 0]}>
             {panels.map((panel, page) => (
-              <Page key={panel} page={page} pose={pose} controls={c} />
+              <Page
+                texture={texture}
+                key={panel}
+                page={page}
+                pose={pose}
+                controls={c}
+              />
             ))}
           </group>
         </group>

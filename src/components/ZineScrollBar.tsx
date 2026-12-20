@@ -8,35 +8,36 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip"
 
-import { handleScroll } from "@/utils/handleScroll.ts"
+import { getPreviewLayout, handleScroll } from "@/utils/handleScroll.ts"
 import { ChevronUp, ChevronDown } from "lucide-react"
 
 export function ZineScrollBar({
   responsive = false,
-}: { responsive?: boolean } = {}) {
+  onSelect,
+}: { responsive?: boolean; onSelect?: (index: number) => void } = {}) {
   function populateScrollBar() {
-    
-
-    return zinesData.map((zine) => {
+    return zinesData.map((zine, index) => {
       return (
         // Offset the space left by scaling the 363:561 preview from 3rem to 2rem.
         <div
           key={zine.id}
-          className="-mx-2 -my-[calc(0.5rem * 561/363)] 
-          w-12 shrink-0 snap-center transition-[margin] 
-          duration-200 ease-in-out group-hover:m-0">
-            
+          className="-my-[calc(0.5rem * 561/363)] -mx-2 w-12 shrink-0 snap-center transition-[margin] duration-200 ease-in-out group-hover:m-0"
+        >
           <Tooltip>
             <TooltipTrigger
               render={
-                <img
-                  className="aspect-[363/561] w-full scale-[0.666667] 
-                  transition-transform duration-200 ease-in-out group-hover:scale-100"
+                <button
+                  type="button"
+                  className="block w-full cursor-pointer"
+                  onClick={() => handleScroll(containerRef.current, index)}
+                >
+                  <img
+                    className="aspect-[363/561] w-full scale-[0.666667] transition-transform duration-200 ease-in-out group-hover:scale-100"
 
-                  src={`/individual/${zine.id}-page.jpg`}
-                  alt={`Page ${zine.alt}`}
-                  data-zine={zine.image}
-                />
+                    src={`/individual/${zine.id}-page.jpg`}
+                    alt={zine.name}
+                  />
+                </button>
               }
             />
             <TooltipContent>{zine.name}</TooltipContent>
@@ -59,8 +60,12 @@ export function ZineScrollBar({
     const images = strip.querySelectorAll("img")
     let pinned: EventTarget | null = null
 
-    const updateButtons = () => {
-      const horizontal = getComputedStyle(strip).flexDirection === "row"
+    const updateStrip = () => {
+      const layout = getPreviewLayout(strip)
+      if (!layout) return
+      const { horizontal, current } = layout
+      onSelect?.(current)
+      if (images.length < 2) return
       const axis = horizontal ? "x" : "y"
       const size = horizontal ? "width" : "height"
       const translate = horizontal ? "translateX" : "translateY"
@@ -91,7 +96,7 @@ export function ZineScrollBar({
     }
     const release = () => {
       pinned = null
-      updateButtons()
+      updateStrip()
     }
 
     const controller = new AbortController()
@@ -101,19 +106,19 @@ export function ZineScrollBar({
       button.addEventListener("pointerleave", release, options)
       button.addEventListener("pointercancel", release, options)
     }
-    strip.addEventListener("scroll", updateButtons, options)
-    const observer = new ResizeObserver(updateButtons)
+    strip.addEventListener("scroll", updateStrip, options)
+    const observer = new ResizeObserver(updateStrip)
     observer.observe(strip)
-    updateButtons()
+    updateStrip()
     return () => {
       observer.disconnect()
       controller.abort()
     }
-  }, [])
+  }, [onSelect])
 
   return (
     <section
-      aria-label="Page previews"
+      aria-label="Zine previews"
       className={`group flex w-full items-center gap-4 ${responsive ? "max-lg:justify-center lg:flex-col" : "flex-col"}`}
     >
       <Button
