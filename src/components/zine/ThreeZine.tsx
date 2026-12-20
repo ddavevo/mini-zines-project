@@ -1,4 +1,4 @@
-import { Suspense, useLayoutEffect, useRef } from "react"
+import { useLayoutEffect, useRef } from "react"
 import { Canvas, useLoader, useThree } from "@react-three/fiber"
 import {
   BackSide,
@@ -7,6 +7,7 @@ import {
   PlaneGeometry,
   SRGBColorSpace,
   TextureLoader,
+  type Texture,
 } from "three"
 import { foldPose, panels } from "@/utils/fold"
 import type { usePaperControls } from "@/utils/settings"
@@ -23,7 +24,7 @@ function Page({
   pose,
   controls,
 }: {
-  texture: import("three").Texture
+  texture: Texture
   page: number
   pose: ReturnType<typeof foldPose>
   controls: Settings
@@ -99,8 +100,11 @@ function Page({
   )
 }
 
-function Scene({ image, position, controls: c }: Props) {
-  const texture = useLoader(TextureLoader, image)
+function Scene({
+  texture,
+  position,
+  controls: c,
+}: Omit<Props, "image"> & { texture: Texture }) {
   const width = useThree((s) => s.viewport.width)
   const pose = foldPose(position)
   return (
@@ -143,7 +147,8 @@ function Scene({ image, position, controls: c }: Props) {
   )
 }
 
-export function ThreeZine(props: Props) {
+export function ThreeZine({ image, ...props }: Props) {
+  const texture = useLoader(TextureLoader, image)
   return (
     <Canvas
       flat
@@ -158,9 +163,7 @@ export function ThreeZine(props: Props) {
         </p>
       }
     >
-      <Suspense fallback={null}>
-        <Scene {...props} />
-      </Suspense>
+      <Scene {...props} texture={texture} />
     </Canvas>
   )
 }

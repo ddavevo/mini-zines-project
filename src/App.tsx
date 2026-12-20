@@ -12,7 +12,13 @@ export function App() {
       <Routes>
         <Route path="/"
           element={
-            <Suspense fallback={<p>Loading reader…</p>}>
+            <Suspense
+              fallback={
+                <p className="grid min-h-dvh place-items-center text-center motion-safe:animate-pulse">
+                  Loading reader…
+                </p>
+              }
+            >
               <HomePage />
             </Suspense>
           }

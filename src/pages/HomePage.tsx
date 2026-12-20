@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { Suspense, useState } from "react"
 import { zinesData } from "@/data/zines-data"
 import { ZineScrollBar } from "@/components/ZineScrollBar"
 import { ZineReader } from "@/components/zine/ZineReader"
@@ -24,11 +24,20 @@ export function HomePage() {
         >
           {(position) => (
             <div className="absolute inset-0">
-              <ThreeZine
-                image={zinesData[selected].image}
-                position={position}
-                controls={controls}
-              />
+              <Suspense
+                fallback={
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-[2.38%] rounded-sm bg-linear-to-b from-[var(--background)] to-[var(--muted)] motion-safe:animate-pulse"
+                  />
+                }
+              >
+                <ThreeZine
+                  image={zinesData[selected].image}
+                  position={position}
+                  controls={controls}
+                />
+              </Suspense>
             </div>
           )}
         </ZineReader>
