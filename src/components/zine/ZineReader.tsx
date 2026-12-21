@@ -72,7 +72,7 @@ export function ZineReader({
             ? `UCLA nighttour, ${views[target - 3]}`
             : "UCLA nighttour unfolded sheet"
         }
-        className="relative aspect-[22/17] w-full max-w-[min(850px,max(240px,calc(129dvh_-_320px)))] cursor-grab touch-pan-y select-none active:cursor-grabbing"
+        className="relative max-lg:my-auto aspect-[22/17] w-full max-w-[min(850px,max(240px,calc(129dvh_-_320px)))] cursor-grab touch-pan-y select-none active:cursor-grabbing"
 
         onPointerDown={(e) => {
           if (busy || drag.current || e.button !== 0) return

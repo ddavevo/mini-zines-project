@@ -13,15 +13,17 @@ export function HomePage() {
   
   return (
     <main className="flex min-h-dvh flex-col items-center justify-center gap-5 px-4 py-6">
-      <div className="relative flex w-full max-w-[1280px] flex-col items-center gap-6 lg:px-16">
+      <div className="relative flex w-full max-w-[1280px] flex-col items-center gap-6 max-lg:grow lg:px-16">
+        
         <div className="w-full max-w-sm lg:absolute lg:inset-y-0 lg:left-0 lg:flex lg:w-12 lg:items-center">
           <ZineScrollBar responsive onSelect={setSelected} />
         </div>
+
         <ZineReader
           foldSpeed={controls.foldSpeed}
           sensitivity={controls.sensitivity}
-          turnDuration={controls.turnDuration}
-        >
+          turnDuration={controls.turnDuration}>
+          
           {(position) => (
             <div className="absolute inset-0">
               <Suspense
@@ -41,6 +43,7 @@ export function HomePage() {
             </div>
           )}
         </ZineReader>
+
       </div>
     </main>
   )
