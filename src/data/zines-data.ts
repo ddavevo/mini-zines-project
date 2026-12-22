@@ -4,7 +4,8 @@ export const zinesData = [
     id: "1",
     type: "mini",
     dimensions: "",
-    image: "/ucla-zine.jpg",
+    image:"https://media.dave-vo.com/file/dvfolio/personal-projects/mini-zines/ucla-zine.png",
+    thumbnail: "https://media.dave-vo.com/file/dvfolio/personal-projects/mini-zines/thumbnail-ucla.png",
     alt: `This is an interactive picture of the ${name} zine.`,
   },
 
@@ -13,7 +14,8 @@ export const zinesData = [
     id: "2",
     type: "mini",
     dimensions: "",
-    image: "/cypress-zine.png",
+    image:"https://media.dave-vo.com/file/dvfolio/personal-projects/mini-zines/cypress-zine.png",
+    thumbnail: "https://media.dave-vo.com/file/dvfolio/personal-projects/mini-zines/thumbnail-cypress.png",
     alt: `This is an interactive picture of the ${name} zine.`,
   },
 
@@ -22,7 +24,8 @@ export const zinesData = [
     id: "3",
     type: "mini",
     dimensions: "",
-    image: "/placeholder-zine.jpg",
+    image:"https://media.dave-vo.com/file/dvfolio/personal-projects/mini-zines/placeholder-zine.png",
+    thumbnail: "https://media.dave-vo.com/file/dvfolio/personal-projects/mini-zines/thumbnail-placeholder.png",
     alt: `This is an interactive picture of the ${name} zine.`,
   },
 ];
