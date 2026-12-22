@@ -35,13 +35,10 @@ export function ZineScrollBar({ responsive = false, onSelect,}:
                 <button
                   type="button"
                   className="block w-full cursor-pointer"
-                  onClick={() => handleScroll(containerRef.current, index)}
-                >
-                  <img
-                    className="aspect-[363/561] w-full scale-[0.666667] transition-transform duration-200 ease-in-out group-hover:scale-100"
-
-                    src={`/individual/${zine.id}-page.jpg`}
-                    alt={zine.name}
+                  onClick={() => handleScroll(containerRef.current, index)}>
+                  <img src={`${zine.thumbnail}.png`} loading="lazy" alt="Criticisms about creative AI tools" 
+                    className="aspect-[363/561] w-full scale-[0.666667] 
+                    transition-transform duration-200 ease-in-out group-hover:scale-100"
                   />
                 </button>
               }
