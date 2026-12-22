@@ -13,7 +13,7 @@ export const zinesData = [
     id: "2",
     type: "mini",
     dimensions: "",
-    image: "/cypress-zine.jpg",
+    image: "/cypress-zine.png",
     alt: `This is an interactive picture of the ${name} zine.`,
   },
 
