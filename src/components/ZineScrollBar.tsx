@@ -28,7 +28,7 @@ export function ZineScrollBar({ responsive = false, onSelect,}:
           key={zine.id}
           className="-my-[calc(0.5rem*561/363)]
           -mx-2 w-12 shrink-0 snap-center 
-          transition-[margin] duration-200 ease-in-out group-hover:m-0">
+          transition-[margin] duration-400 ease-in-out group-hover:m-0">
           <Tooltip>
             <TooltipTrigger
               render={
@@ -36,9 +36,10 @@ export function ZineScrollBar({ responsive = false, onSelect,}:
                   type="button"
                   className="block w-full cursor-pointer"
                   onClick={() => handleScroll(containerRef.current, index)}>
+
                   <img src={`${zine.thumbnail}.png`} loading="lazy" alt="Criticisms about creative AI tools" 
                     className="aspect-[363/561] w-full scale-[0.666667] 
-                    transition-transform duration-200 ease-in-out group-hover:scale-100"
+                    transition-transform duration-800 ease-in-out group-hover:scale-100"
                   />
                 </button>
               }

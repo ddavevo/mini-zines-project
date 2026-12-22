@@ -154,7 +154,7 @@ export function ZineReader({
           {reading ? "Unfold" : "Fold & read"}
         </button>
       </div>
-      <p className="text-sm text-muted-foreground">
+      <p className="text-sm text-ring">
         {reading
           ? "Drag or tap either side to turn a page."
           : "Drag sideways to fold the sheet."}
